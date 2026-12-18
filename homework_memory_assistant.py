@@ -199,8 +199,6 @@ def main():
         first_meeting()
     else:
         USER.update(loaded)
-        USER.setdefault("dish", None)
-        USER.setdefault("artist", None)
         USER["visits"] = USER.get("visits", 0) + 1
         save_user()
         say(f"З поверненням, {USER['name']}! Візит №{USER['visits']}.")
