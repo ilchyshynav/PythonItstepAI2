@@ -16,6 +16,8 @@ TOPICS = {
     "greeting": ["привіт", "вітаю", "добрий день"],
     "time": ["котра година", "скільки часу", "час"],
     "joke": ["жарт", "анекдот", "пожартуй"],
+    "set_color": ["запиши колір"],
+    "my_color": ["улюблений колір"],
     "set_dish": ["запиши страву"],
     "my_dish": ["улюблена страва"],
     "set_artist": ["запиши виконавця"],
@@ -110,7 +112,22 @@ def do_my_name(user_text):
     return f"Тебе звати {USER['name']}."
 
 
-def do_set_dish(user_text=""):
+def do_set_color(user_text):
+    say("Який твій улюблений колір?")
+    color = input("Ти: ").strip()
+    USER["color"] = color
+    save_user()
+    return "Запам'ятав!"
+
+
+def do_my_color(user_text):
+    color = USER.get("color")
+    if not color:
+        return "Ще не знаю. Напиши: запиши колір"
+    return f"Твій улюблений колір — {color}."
+
+
+def do_set_dish(user_text):
     say("Яка твоя улюблена страва?")
     dish = input("Ти: ").strip()
     USER["dish"] = dish
@@ -118,14 +135,14 @@ def do_set_dish(user_text=""):
     return "Запам'ятав!"
 
 
-def do_my_dish(user_text=""):
+def do_my_dish(user_text):
     dish = USER.get("dish")
     if not dish:
         return "Ще не знаю. Напиши: запиши страву"
     return f"Твоя улюблена страва — {dish}."
 
 
-def do_set_artist(user_text=""):
+def do_set_artist(user_text):
     say("Хто твій улюблений виконавець?")
     artist = input("Ти: ").strip()
     USER["artist"] = artist
@@ -133,7 +150,7 @@ def do_set_artist(user_text=""):
     return "Запам'ятав!"
 
 
-def do_my_artist(user_text=""):
+def do_my_artist(user_text):
     artist = USER.get("artist")
     if not artist:
         return "Ще не знаю. Напиши: запиши виконавця"
@@ -162,8 +179,7 @@ def do_joke(user_text=""):
 
 def do_help(user_text=""):
     return (
-        "Вмію: привіт, час, жарт, запиши ..., мої нотатки, "
-        "запиши страву, улюблена страва, запиши виконавця, улюблений виконавець."
+        "Вмію: привіт, час, жарт, запиши ..., мої нотатки, запиши страву, улюблена страва, запиши виконавця, улюблений виконавець, запиши колір, улюблений колір."
     )
 
 
@@ -172,6 +188,8 @@ ACTIONS = {
     "time": do_time,
     "joke": do_joke,
     "help": do_help,
+    "set_color": do_set_color,
+    "my_color": do_my_color,
     "set_dish": do_set_dish,
     "my_dish": do_my_dish,
     "set_artist": do_set_artist,
@@ -208,6 +226,8 @@ def main():
             say(f"Твоя улюблена страва — {USER['dish']}.")
         if USER.get("artist"):
             say(f"Твій улюблений виконавець — {USER['artist']}.")
+        if USER.get("color"):
+            say(f"Твій улюблений колір — {USER['color']}.")
     say("Напиши ДОПОМОГА, щоб побачити команди.")
     while True:
         user_text = input("Ти: ")
